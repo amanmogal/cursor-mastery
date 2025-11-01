@@ -1,10 +1,12 @@
 # CLI Mastery
 
-Master the Cursor AI command-line interface to unlock productivity and automation capabilities.
+Master Cursor AI editor features and workflows to unlock productivity and automation capabilities.
+
+> **Reference**: All features documented here are based on the official [Cursor Documentation](https://cursor.com/docs/).
 
 ## Overview
 
-This section covers everything you need to know about using Cursor AI from the command line, from basic installation to advanced automation workflows.
+This section covers everything you need to know about using Cursor AI features, from basic editor usage to advanced workflows and automation.
 
 ## Contents
 

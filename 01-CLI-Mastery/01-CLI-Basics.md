@@ -2,189 +2,100 @@
 
 Learn the fundamentals of using Cursor AI from the command line.
 
+> **Reference**: For official Cursor installation and CLI documentation, see [Cursor Documentation](https://cursor.com/docs/).
+
 ## Installation
+
+Cursor is primarily a desktop application with built-in AI features. Installation methods vary by platform:
 
 ### macOS
 
-```bash
-# Using Homebrew
-brew install cursor
-
-# Or download from Cursor website
-```
+1. Download from [cursor.com](https://cursor.com)
+2. Or use Homebrew: `brew install --cask cursor`
 
 ### Linux
 
-```bash
-# Download .deb or .rpm package from Cursor website
-# Install using your package manager
-
-# For Debian/Ubuntu
-sudo dpkg -i cursor_*.deb
-
-# For RedHat/CentOS
-sudo rpm -i cursor_*.rpm
-```
+1. Download the appropriate package from [cursor.com](https://cursor.com)
+2. Install using your package manager
 
 ### Windows
 
-1. Download the installer from the Cursor website
+1. Download the installer from [cursor.com](https://cursor.com)
 2. Run the installer
-3. Add Cursor to your PATH during installation
 
-## Verification
+For detailed installation instructions, see the [official Cursor documentation](https://cursor.com/docs/).
 
-After installation, verify Cursor CLI is available:
+## Cursor Editor Features
 
-```bash
-cursor --version
-cursor-agent --help
-```
+Cursor provides AI-powered features within the editor:
 
-## Core Commands
+### Composer Mode
 
-### cursor-agent
+Use Composer (Cmd+I / Ctrl+I) for multi-file edits and complex tasks. Reference: [Cursor Composer Documentation](https://cursor.com/docs/composer)
 
-The main CLI tool for running agents:
+### Chat Mode
 
-```bash
-# Basic usage
-cursor-agent "your task description"
+Use Chat (Cmd+L / Ctrl+L) for asking questions and getting help. Reference: [Cursor Chat Documentation](https://cursor.com/docs/chat)
 
-# With model specification
-cursor-agent --model claude-3.5-sonnet "your task"
+### Keyboard Shortcuts
 
-# Non-interactive mode
-cursor-agent --non-interactive "your task"
-```
+- `Cmd/Ctrl + K` - Inline edit (select code, press shortcut, describe change)
+- `Cmd/Ctrl + L` - Open Chat
+- `Cmd/Ctrl + I` - Open Composer
 
-### Model Switching
-
-Switch between available models:
-
-```bash
-# List available models
-cursor-agent --list-models
-
-# Use specific model
-cursor-agent --model gpt-4 "your task"
-cursor-agent --model claude-3.5-sonnet "your task"
-cursor-agent --model gemini-pro "your task"
-```
-
-### Agent Modes
-
-#### Interactive Mode (Default)
-
-Interactive mode allows you to review and approve agent actions:
-
-```bash
-cursor-agent "refactor this code"
-# Agent will ask for confirmation before making changes
-```
-
-#### Non-Interactive Mode
-
-Non-interactive mode trusts the agent to execute changes automatically:
-
-```bash
-cursor-agent --non-interactive "format all Python files"
-# Agent executes changes without prompts
-```
-
-#### Background Agents
-
-Run agents in the background:
-
-```bash
-# Start background agent
-cursor-agent --background "long-running task"
-
-# Check agent status
-cursor-agent --status
-
-# Stop background agent
-cursor-agent --stop <agent-id>
-```
+For complete keyboard shortcuts, see [Cursor Documentation](https://cursor.com/docs/).
 
 ## Configuration
 
-### Global Configuration
+### .cursorrules File
 
-Cursor CLI configuration is stored in `~/.cursor/config.json`:
+Create a `.cursorrules` file in your project root to customize AI behavior:
 
-```json
-{
-  "defaultModel": "claude-3.5-sonnet",
-  "interactive": true,
-  "maxTokens": 4000
-}
+```
+# Example .cursorrules
+- Use TypeScript for all new code
+- Follow ESLint configuration
+- Write tests for all functions
 ```
 
-### Project-Specific Configuration
+Reference: [Cursor Rules Documentation](https://cursor.com/docs/rules)
 
-Create `.cursor/config.json` in your project root:
+### Model Selection
 
-```json
-{
-  "model": "gpt-4",
-  "interactive": false,
-  "rules": ".cursorrules"
-}
-```
+In Cursor settings, you can select which AI model to use:
+- Claude 3.5 Sonnet
+- GPT-4
+- Other available models
 
-## Common Tasks
+Model availability depends on your Cursor subscription. See [Cursor Documentation](https://cursor.com/docs/) for model options.
+
+## Common Workflows
 
 ### Code Generation
 
-```bash
-cursor-agent "create a REST API endpoint for user authentication"
-```
+1. Open Chat (Cmd/Ctrl + L)
+2. Describe what you want to build
+3. Accept or modify the generated code
 
 ### Code Refactoring
 
-```bash
-cursor-agent "refactor this function to use async/await"
-```
+1. Select code to refactor
+2. Press Cmd/Ctrl + K for inline edit
+3. Describe the refactoring
+4. Review and accept changes
 
-### Testing
+### Multi-File Changes
 
-```bash
-cursor-agent "write unit tests for the UserService class"
-```
-
-### Documentation
-
-```bash
-cursor-agent "generate API documentation for this module"
-```
+1. Open Composer (Cmd/Ctrl + I)
+2. Describe the changes needed across files
+3. Review the proposed changes
+4. Accept or modify
 
 ## Troubleshooting
 
-### Command Not Found
-
-If `cursor-agent` is not found:
-
-1. Verify installation: `cursor --version`
-2. Check PATH: `echo $PATH`
-3. Restart your terminal
-4. Reinstall if necessary
-
-### Permission Issues
-
-On Linux/macOS, ensure scripts are executable:
-
-```bash
-chmod +x /path/to/cursor-agent
-```
-
-### Model Not Available
-
-If a model is not available:
-
-1. Check your Cursor subscription
-2. Verify model name spelling
-3. Try a different model
+For troubleshooting, see:
+- [Cursor Documentation](https://cursor.com/docs/)
+- [Cursor Troubleshooting Guide](08-Troubleshooting/)
 
 ## Next Steps
 

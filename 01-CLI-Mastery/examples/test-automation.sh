@@ -2,6 +2,12 @@
 
 # Test Automation Script with Cursor AI
 # Automates test generation and execution
+#
+# NOTE: This is a conceptual workflow example. Cursor is an editor application,
+# not a CLI tool. Adapt this workflow to use Cursor's Chat (Cmd/Ctrl + L)
+# or Composer (Cmd/Ctrl + I) features. See ../../CURSOR-USAGE-NOTE.md
+#
+# Reference: https://cursor.com/docs/
 
 set -e
 
@@ -35,32 +41,40 @@ done
 # Generate tests for files without tests
 if [ -n "$MISSING_TESTS" ]; then
   echo "Generating tests for files without tests..."
+  echo "Use Cursor Chat (Cmd/Ctrl + L) or Composer (Cmd/Ctrl + I) to generate tests:"
   for file in $MISSING_TESTS; do
     TEST_FILE="${file%.*}.test.ts"
-    echo "Generating test for $file"
-    cursor-agent --non-interactive "write comprehensive unit tests for $file. Include edge cases and error handling." > "$TEST_FILE"
+    echo "  - Generate test for $file → $TEST_FILE"
+    echo "    Prompt: 'write comprehensive unit tests for $file. Include edge cases and error handling.'"
   done
 fi
 
-# Run tests
-echo "Running tests..."
+# Determine test runner
+TEST_RUNNER=""
 if command -v npm &> /dev/null; then
-  npm test
+  TEST_RUNNER="npm"
 elif command -v yarn &> /dev/null; then
-  yarn test
+  TEST_RUNNER="yarn"
 else
   echo "No test runner found"
   exit 1
 fi
 
-# If tests fail, attempt to fix
-if [ $? -ne 0 ]; then
-  echo "Tests failed. Attempting to fix..."
-  cursor-agent --non-interactive "analyze test failures and fix the issues in the test files"
+# Run tests
+echo "Running tests..."
+if ! $TEST_RUNNER test; then
+  echo "Tests failed. Use Cursor Chat (Cmd/Ctrl + L) or Composer (Cmd/Ctrl + I) to fix:"
+  echo "  Prompt: 'analyze test failures and fix the issues in the test files'"
+  echo ""
+  echo "After fixing, the script will re-run tests..."
+  read -p "Press Enter after you've fixed the tests in Cursor..."
   
-  # Run tests again
+  # Run tests again with the same runner
   echo "Re-running tests..."
-  npm test || yarn test
+  if ! $TEST_RUNNER test; then
+    echo "Tests still failing after fix attempt"
+    exit 1
+  fi
 fi
 
 echo "Test automation completed"

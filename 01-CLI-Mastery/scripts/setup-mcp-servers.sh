@@ -38,18 +38,20 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
   read -p "Enter GitHub Personal Access Token: " GITHUB_TOKEN
   if [ -n "$GITHUB_TOKEN" ]; then
     # Update config with GitHub server
+    # Pass token as argument and use JSON.stringify to properly escape it
     node -e "
       const fs = require('fs');
+      const token = process.argv[1];
       const config = JSON.parse(fs.readFileSync('$MCP_CONFIG_FILE', 'utf8'));
       config.mcpServers.github = {
         command: 'npx',
         args: ['-y', '@modelcontextprotocol/server-github'],
         env: {
-          GITHUB_PERSONAL_ACCESS_TOKEN: '$GITHUB_TOKEN'
+          GITHUB_PERSONAL_ACCESS_TOKEN: token
         }
       };
       fs.writeFileSync('$MCP_CONFIG_FILE', JSON.stringify(config, null, 2));
-    "
+    " "$GITHUB_TOKEN"
     echo "GitHub MCP server configured"
   fi
 fi
@@ -60,18 +62,20 @@ echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
   read -p "Enter Slack Bot Token: " SLACK_TOKEN
   if [ -n "$SLACK_TOKEN" ]; then
+    # Pass token as argument and use JSON.stringify to properly escape it
     node -e "
       const fs = require('fs');
+      const token = process.argv[1];
       const config = JSON.parse(fs.readFileSync('$MCP_CONFIG_FILE', 'utf8'));
       config.mcpServers.slack = {
         command: 'npx',
         args: ['-y', '@modelcontextprotocol/server-slack'],
         env: {
-          SLACK_BOT_TOKEN: '$SLACK_TOKEN'
+          SLACK_BOT_TOKEN: token
         }
       };
       fs.writeFileSync('$MCP_CONFIG_FILE', JSON.stringify(config, null, 2));
-    "
+    " "$SLACK_TOKEN"
     echo "Slack MCP server configured"
   fi
 fi
@@ -82,18 +86,20 @@ echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
   read -p "Enter Notion API Key: " NOTION_KEY
   if [ -n "$NOTION_KEY" ]; then
+    # Pass token as argument and use JSON.stringify to properly escape it
     node -e "
       const fs = require('fs');
+      const token = process.argv[1];
       const config = JSON.parse(fs.readFileSync('$MCP_CONFIG_FILE', 'utf8'));
       config.mcpServers.notion = {
         command: 'npx',
         args: ['-y', '@modelcontextprotocol/server-notion'],
         env: {
-          NOTION_API_KEY: '$NOTION_KEY'
+          NOTION_API_KEY: token
         }
       };
       fs.writeFileSync('$MCP_CONFIG_FILE', JSON.stringify(config, null, 2));
-    "
+    " "$NOTION_KEY"
     echo "Notion MCP server configured"
   fi
 fi

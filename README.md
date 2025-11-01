@@ -1,6 +1,10 @@
 # Cursor AI: Mastery Repository
 
-A comprehensive, community-driven repository that transforms how developers use Cursor AI. This repository focuses on CLI best practices, agent-in-loop workflows, learning through building, and real-world use cases with system and user prompts.
+A comprehensive, community-driven repository that transforms how developers use Cursor AI. This repository focuses on editor workflows, agent-in-loop patterns, learning through building, and real-world use cases with system and user prompts.
+
+> **Reference**: All Cursor features and capabilities documented here are based on the official [Cursor Documentation](https://cursor.com/docs/). Please refer to the official docs for the most up-to-date information.
+
+> **Important**: See [CURSOR-USAGE-NOTE.md](CURSOR-USAGE-NOTE.md) for clarification on how workflow examples relate to actual Cursor editor usage.
 
 ## Quick Start
 
@@ -17,7 +21,7 @@ A comprehensive, community-driven repository that transforms how developers use 
 - **[04-Use-Cases-with-Prompts](04-Use-Cases-with-Prompts/)** - Pre-built agent configurations for Backend, Frontend, QA, DevOps, Marketing, UI/UX, and Product Management
 - **[05-Models-Rules-Context](05-Models-Rules-Context/)** - Model selection guide, rules best practices, rule sets library, context planning
 - **[06-Planning-and-Execution](06-Planning-and-Execution/)** - Planning mode strategies, prompt engineering, iterative refinement
-- **[07-Advanced-Topics](07-Advanced-Topics/)** - Custom MCP servers, voice-powered development, CI/CD integration, large codebase management
+- **[07-Advanced-Topics](07-Advanced-Topics/)** - Custom MCP servers, voice-powered development, CI/CD integration, large codebase management - *Content coming soon*
 - **[08-Troubleshooting](08-Troubleshooting/)** - Common issues, agent stuck loops, context overflow, FAQ
 - **[09-Community-Resources](09-Community-Resources/)** - Contributors, case studies, weekly tips, video tutorials
 
@@ -44,6 +48,7 @@ We welcome contributions from the community! Please read our [Contributing Guide
 
 ## Resources
 
+- **[Official Cursor Documentation](https://cursor.com/docs/)** - Primary reference for all Cursor features
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Issue Templates](.github/ISSUE_TEMPLATE/)
 - [Community Resources](09-Community-Resources/)
@@ -55,4 +60,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Built by and for the Cursor AI community. Special thanks to all contributors who make this repository a valuable resource for developers worldwide.
-

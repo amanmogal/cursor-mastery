@@ -1,0 +1,91 @@
+name: Validate Examples
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - '01-CLI-Mastery/examples/**'
+      - '01-CLI-Mastery/scripts/**'
+      - '.github/workflows/validate-examples.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - '01-CLI-Mastery/examples/**'
+      - '01-CLI-Mastery/scripts/**'
+      - '.github/workflows/validate-examples.yml'
+
+jobs:
+  validate-shell-scripts:
+    name: Validate Shell Scripts
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+      
+      - name: Validate shell scripts
+        run: |
+          echo "Validating shell scripts..."
+          
+          # Find all shell scripts
+          find . -name "*.sh" -type f | while read -r script; do
+            echo "Checking $script"
+            
+            # Check syntax with shellcheck
+            shellcheck "$script" || {
+              echo "Shellcheck failed for $script"
+              exit 1
+            }
+            
+            # Verify script is executable (if in examples or scripts directories)
+            if [[ "$script" == *"/examples/"* ]] || [[ "$script" == *"/scripts/"* ]]; then
+              if [ ! -x "$script" ]; then
+                echo "Warning: $script is not executable"
+              fi
+            fi
+          done
+          
+          echo "All shell scripts validated successfully"
+      
+      - name: Validate markdown files
+        run: |
+          echo "Validating markdown files..."
+          
+          # Check for markdown files in examples directories
+          find . -path "*/examples/*.md" -type f | while read -r md_file; do
+            echo "Checking $md_file"
+            
+            # Basic markdown validation (check if file is non-empty and has content)
+            if [ ! -s "$md_file" ]; then
+              echo "Error: $md_file is empty"
+              exit 1
+            fi
+          done
+          
+          echo "All markdown files validated successfully"
+      
+      - name: Test script syntax
+        run: |
+          echo "Testing script syntax..."
+          
+          # Test shell scripts with bash -n (syntax check)
+          find . -name "*.sh" -type f | while read -r script; do
+            echo "Syntax checking $script"
+            bash -n "$script" || {
+              echo "Syntax error in $script"
+              exit 1
+            }
+          done
+          
+          echo "All scripts passed syntax check"
+

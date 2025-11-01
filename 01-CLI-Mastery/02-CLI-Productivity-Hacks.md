@@ -1,153 +1,142 @@
 # CLI Productivity Hacks
 
-Boost your productivity with these powerful Cursor AI CLI shortcuts and techniques.
+Boost your productivity with these powerful Cursor AI editor shortcuts and techniques.
+
+> **Reference**: All features documented here are based on the official [Cursor Documentation](https://cursor.com/docs/).
 
 ## Inline Editing with Cmd/Ctrl + K
 
-Use `Cmd+K` (macOS) or `Ctrl+K` (Windows/Linux) in your terminal for instant inline editing:
+Use `Cmd+K` (macOS) or `Ctrl+K` (Windows/Linux) for instant inline editing in the Cursor editor:
 
-1. Type your command
-2. Press `Cmd/Ctrl + K` to open Cursor AI
+1. Select the code you want to edit
+2. Press `Cmd/Ctrl + K`
 3. Describe the change you want
 4. Review and accept the edit
 
+Reference: [Cursor Inline Edit Documentation](https://cursor.com/docs/)
+
 ### Example
 
-```bash
-# Before: git commit -m "fix bug"
-# Press Cmd+K, type "add --no-verify flag"
-# After: git commit --no-verify -m "fix bug"
+```
+Before: const user = getUser(id);
+Select the line, press Cmd+K, type "add null check"
+After: const user = getUser(id);
+if (!user) throw new Error('User not found');
 ```
 
-## YOLO Mode
+## Auto-Accepting Changes
 
-YOLO (You Only Live Once) mode trusts the agent to execute changes automatically without review.
+Cursor allows you to review changes before accepting them. For simple, low-risk tasks, you can quickly accept changes.
 
-### When to Use YOLO Mode
+### When to Auto-Accept
 
-- Simple, low-risk tasks
-- Formatting and linting
-- Repetitive refactoring
-- Well-tested workflows
+- Simple formatting changes
+- Obvious fixes
+- Well-understood patterns
+- Low-risk modifications
 
-### When to Avoid YOLO Mode
+### When to Review Carefully
 
 - Critical production code
 - Complex architectural changes
 - Database migrations
 - Security-sensitive operations
 
-### Enabling YOLO Mode
+### Using Auto-Accept
 
-```bash
-# For a single command
-cursor-agent --yolo "format all Python files"
+In Cursor, after an inline edit or Composer change:
+1. Review the diff
+2. If confident, accept immediately
+3. For complex changes, review line-by-line first
 
-# Set as default in config
-# ~/.cursor/config.json
-{
-  "yoloMode": true
-}
-```
+Reference: [Cursor Editor Features](https://cursor.com/docs/)
 
 ## Context Shortcuts with @ Mentions
 
-Use `@` to quickly inject context into your prompts:
+Use `@` to quickly inject context into Chat or Composer prompts. This is a real Cursor feature.
 
-```bash
-# Reference a file
-cursor-agent "@src/utils/helpers.ts refactor this function"
+### In Chat or Composer
 
-# Reference multiple files
-cursor-agent "@package.json @tsconfig.json update configuration"
+Type `@` and you'll see options to reference:
+- Files (`@filename.ts`)
+- Functions (`@functionName`)
+- Symbols
+- Folders
 
-# Reference a directory
-cursor-agent "@tests/ write tests for this module"
+### Example Usage
+
+**In Chat (Cmd/Ctrl + L):**
+```
+@src/utils/helpers.ts refactor the getUserId function to use async/await
+```
+
+**In Composer (Cmd/Ctrl + I):**
+```
+@package.json @tsconfig.json update configuration to use TypeScript 5.0
 ```
 
 ### Available @ References
 
 - `@filename` - Include file content
-- `@dirname/` - Include directory contents
+- `@functionName` - Reference a specific function
+- `@symbol` - Reference code symbols
 - `@.cursorrules` - Include project rules
-- `@README.md` - Include README context
+
+Reference: [Cursor @ Mentions Documentation](https://cursor.com/docs/)
 
 ## Keyboard Shortcuts
 
-### Terminal AI Shortcuts
+### Cursor Editor Shortcuts
 
-- `Cmd/Ctrl + K` - Open inline editor
-- `Cmd/Ctrl + L` - Clear terminal and start new session
-- `Cmd/Ctrl + R` - Repeat last agent command
-- `Esc` - Cancel current agent operation
+- `Cmd/Ctrl + K` - Inline edit (select code, describe change)
+- `Cmd/Ctrl + L` - Open Chat
+- `Cmd/Ctrl + I` - Open Composer
+- `Esc` - Close Chat/Composer
 
-### Agent Interaction Shortcuts
+For complete keyboard shortcuts, see [Cursor Documentation](https://cursor.com/docs/).
 
-- `y` - Yes/Approve
-- `n` - No/Reject
-- `s` - Skip current change
-- `a` - Approve all remaining changes
-- `q` - Quit agent session
+## Undoing Changes
 
-## Local History
+Cursor maintains editor history. You can undo AI-generated changes using standard editor controls:
 
-Cursor maintains a local history of AI-generated changes, allowing you to undo AI modifications.
+### Standard Undo
 
-### Viewing History
+- `Cmd/Ctrl + Z` - Undo last change
+- Continue pressing to undo multiple changes
 
-```bash
-# View recent changes
-cursor-agent --history
+### Using Git
 
-# View changes for specific file
-cursor-agent --history src/main.ts
-
-# View changes for time range
-cursor-agent --history --since "1 hour ago"
-```
-
-### Undoing Changes
+For more control over AI changes:
 
 ```bash
-# Undo last change
-cursor-agent --undo
-
-# Undo specific change by ID
-cursor-agent --undo <change-id>
-
-# Undo all changes from session
-cursor-agent --undo --session <session-id>
-```
-
-### Example Workflow
-
-```bash
-# Make changes
-cursor-agent "refactor authentication logic"
-
 # Review changes
 git diff
 
-# Undo if needed
-cursor-agent --undo
+# Undo all changes
+git checkout .
 
-# Or commit if good
-git add . && git commit -m "refactor authentication"
+# Or selectively undo
+git checkout -- path/to/file.ts
 ```
+
+### Best Practice
+
+Always review AI-generated changes before committing:
+1. Use `git diff` to see what changed
+2. Review the changes carefully
+3. Test if needed
+4. Commit when satisfied
 
 ## Composer for Multi-File Tasks
 
-Use Composer mode for tasks that span multiple files:
+Use Composer (Cmd/Ctrl + I) for tasks that span multiple files:
 
-```bash
-# Enable composer mode
-cursor-agent --composer "refactor user authentication across all files"
+1. Press `Cmd/Ctrl + I` to open Composer
+2. Describe the multi-file changes needed
+3. Review the proposed changes across files
+4. Accept or modify individual changes
 
-# Composer will:
-# 1. Identify all related files
-# 2. Make coordinated changes
-# 3. Ensure consistency across files
-```
+Reference: [Cursor Composer Documentation](https://cursor.com/docs/composer)
 
 ### When to Use Composer
 

@@ -2,6 +2,12 @@
 
 # Git Automation Script with Cursor AI
 # Automates common git workflows with AI assistance
+#
+# NOTE: This is a conceptual workflow example. Cursor is an editor application,
+# not a CLI tool. Adapt this workflow to use Cursor's Chat (Cmd/Ctrl + L)
+# or Composer (Cmd/Ctrl + I) features. See ../../CURSOR-USAGE-NOTE.md
+#
+# Reference: https://cursor.com/docs/
 
 set -e
 
@@ -17,10 +23,11 @@ git add .
 
 # Generate commit message using Cursor AI
 echo "Generating commit message with AI..."
-COMMIT_MSG=$(cursor-agent --non-interactive "generate a clear, concise git commit message for these changes: $CHANGED_FILES")
-
-# Clean up commit message (remove quotes if present)
-COMMIT_MSG=$(echo "$COMMIT_MSG" | sed 's/^"//;s/"$//' | head -1)
+echo ""
+echo "Use Cursor Chat (Cmd/Ctrl + L) to generate commit message:"
+echo "  Prompt: 'generate a clear, concise git commit message for these changes: $CHANGED_FILES'"
+echo ""
+read -p "Enter the commit message from Cursor: " COMMIT_MSG
 
 echo "Generated commit message: $COMMIT_MSG"
 

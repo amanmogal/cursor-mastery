@@ -1,12 +1,16 @@
 # CLI Advanced Workflows
 
-Automate complex workflows and integrate Cursor AI agents into your development pipeline.
+Automate complex workflows and integrate Cursor AI into your development pipeline.
 
-## Scripting with cursor-agent
+> **Reference**: All features documented here are based on the official [Cursor Documentation](https://cursor.com/docs/).
 
-### Basic Scripting
+> **Note**: The examples below show workflow patterns. In practice, use Cursor's Chat (Cmd/Ctrl + L) or Composer (Cmd/Ctrl + I) features. See [CURSOR-USAGE-NOTE.md](../../CURSOR-USAGE-NOTE.md) for details.
 
-Create shell scripts that use `cursor-agent`:
+## Workflow Automation Patterns
+
+### Basic Workflow Pattern
+
+While Cursor doesn't have a CLI `cursor-agent` command, you can create workflows that prompt you to use Cursor features:
 
 ```bash
 #!/bin/bash
@@ -15,9 +19,13 @@ Create shell scripts that use `cursor-agent`:
 # Run tests
 npm test
 
-# If tests pass, ask agent to review
+# If tests pass, prompt for Cursor review
 if [ $? -eq 0 ]; then
-  cursor-agent "review code quality and suggest improvements"
+  echo "Tests passed. Use Cursor Chat (Cmd/Ctrl + L) to review code quality and suggest improvements"
+  echo "Prompt: 'review code quality and suggest improvements'"
+else
+  echo "Tests failed. Fix issues before deploying."
+  exit 1
 fi
 ```
 
@@ -30,13 +38,10 @@ Implement robust error handling:
 
 set -e  # Exit on error
 
-# Run agent command
-if ! cursor-agent "your task"; then
-  echo "Agent failed"
-  exit 1
-fi
+# Workflow: Use Cursor to complete task, then verify
+echo "Use Cursor Chat (Cmd/Ctrl + L) or Composer (Cmd/Ctrl + I) to complete: your task"
 
-# Verify results
+# After manual review, verify results
 if [ ! -f "expected-output.txt" ]; then
   echo "Expected output not found"
   exit 1
@@ -68,31 +73,20 @@ echo "Failed after $MAX_RETRIES attempts"
 exit 1
 ```
 
-## Running Multiple Agents in Parallel
+## Managing Multiple Tasks
 
-### Basic Parallel Execution
+### Sequential Task Workflow
 
-Run multiple agents simultaneously:
+Since Cursor is an editor application, manage multiple tasks by organizing your work:
 
-```bash
-#!/bin/bash
+```markdown
+## Workflow for Multiple Tasks
 
-# Run agents in parallel
-cursor-agent "task 1" &
-PID1=$!
+1. **Task 1**: Open Cursor Chat, complete task 1
+2. **Task 2**: Open Cursor Composer, complete task 2  
+3. **Task 3**: Use inline edit (Cmd/Ctrl + K) for task 3
 
-cursor-agent "task 2" &
-PID2=$!
-
-cursor-agent "task 3" &
-PID3=$!
-
-# Wait for all to complete
-wait $PID1
-wait $PID2
-wait $PID3
-
-echo "All agents completed"
+Document each task's status as you complete them.
 ```
 
 ### Parallel Execution with Limits

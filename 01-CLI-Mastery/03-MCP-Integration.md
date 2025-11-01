@@ -2,6 +2,8 @@
 
 Learn how to integrate and use Model Context Protocol (MCP) servers with Cursor AI.
 
+> **Reference**: For official MCP documentation, see [Cursor MCP Documentation](https://cursor.com/docs/).
+
 ## What is MCP?
 
 Model Context Protocol (MCP) is a standardized protocol that allows Cursor AI to interact with external tools and services. MCP servers provide additional capabilities like GitHub integration, Slack notifications, Notion sync, and more.
